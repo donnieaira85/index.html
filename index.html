@@ -66,6 +66,7 @@ footer{text-align:center;color:#999;padding:25px;font-size:12px}
 
     <label>Jenis Konten</label>
     <select id="jenis">
+      <option>Prompt Video AI 30 Detik</option>
       <option>Caption Promosi</option>
       <option>Naskah Video 30 Detik</option>
       <option>Ide Konten Harian</option>
@@ -170,6 +171,62 @@ Narasi: "${penutup}"
 TEKS AKHIR:
 ${nama}
 ${hashtags.join(' ')}`;
+
+  } else if (jenis === 'Prompt Video AI 30 Detik') {
+    hasil = `PROMPT VIDEO AI
+DURASI: 30 DETIK
+GAYA: 3D REALISTIS SINEMATIK
+FORMAT: VERTIKAL 9:16
+
+PRODUK: ${nama}
+BISNIS: ${bisnis}
+PLATFORM: ${platform}
+
+KONSEP VIDEO:
+Buat video promosi sinematik 3D realistis dengan kualitas visual premium. Tampilkan ${nama} sebagai fokus utama. Gunakan pencahayaan sinematik, detail realistis, tekstur tajam, depth of field, dan pergerakan kamera profesional.
+
+SCENE 1 (0–10 DETIK)
+Visual:
+Tampilkan pengenalan ${nama} dengan opening shot sinematik. Kamera bergerak perlahan mendekati objek. Gunakan pencahayaan dramatis dan komposisi visual yang menarik.
+
+Narasi:
+"Kenalan dengan ${nama}, pilihan menarik untuk kamu!"
+
+SCENE 2 (10–20 DETIK)
+Visual:
+Tampilkan detail produk dari beberapa sudut. Gunakan close-up, cinematic camera movement, dan transisi halus. Tonjolkan karakteristik produk.
+
+Narasi:
+"${nama} hadir memberikan pengalaman menarik dalam kategori ${bisnis}."
+
+SCENE 3 (20–30 DETIK)
+Visual:
+Tampilkan hero shot produk dengan pencahayaan premium. Kamera melakukan slow push-in. Akhiri dengan tampilan produk dan ruang untuk teks promosi.
+
+Narasi:
+"${penutup}"
+
+ARAHAN VISUAL:
+- 3D realistis sinematik
+- Resolusi 4K atau 8K
+- Vertical 9:16
+- Smooth camera movement
+- Realistic lighting and shadows
+- High detail textures
+- Professional commercial quality
+- Smooth transitions
+- Konsistensi visual antar-scene
+
+MUSIK:
+Musik latar sinematik sesuai karakter produk.
+
+TEKS PENUTUP:
+${nama}
+
+GAYA BAHASA:
+${gaya}
+
+Catatan: Pertahankan konsistensi bentuk, warna, dan karakter produk pada semua scene.`;
 
   } else if (jenis === 'Ide Konten Harian') {
     hasil = `IDE KONTEN HARIAN
