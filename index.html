@@ -96,44 +96,151 @@ footer{text-align:center;color:#999;padding:25px;font-size:12px}
 
 <footer>© 2026 AI Konten Generator · Dibuat untuk Kreator Indonesia</footer>
 
+<
 <script>
-function generate(){
-  const produk=document.getElementById('produk').value.trim();
-  if(!produk){alert('Masukkan nama produk terlebih dahulu!');return;}
+function generate() {
+  const produk = document.getElementById('produk').value.trim();
+  if (!produk) {
+    alert('Masukkan nama produk terlebih dahulu!');
+    return;
+  }
 
-  const bisnis=document.getElementById('bisnis').value;
-  const platform=document.getElementById('platform').value;
-  const jenis=document.getElementById('jenis').value;
-  const gaya=document.getElementById('gaya').value;
+  const bisnis = document.getElementById('bisnis').value;
+  const platform = document.getElementById('platform').value;
+  const jenis = document.getElementById('jenis').value;
+  const gaya = document.getElementById('gaya').value;
 
-  const hasil=`DEMO PRATINJAU
+  const nama = produk;
+  const tag = produk.normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9]/g, '');
 
-Produk: ${produk}
-Bisnis: ${bisnis}
+  let pembuka = 'Kenalkan ' + nama + ', pilihan menarik untuk kamu!';
+  let penutup = 'Yuk, cari tahu lebih lanjut sekarang!';
+
+  if (gaya === 'Santai dan Lucu') {
+    pembuka = 'Ada kabar baik nih! ' + nama + ' siap meramaikan harimu!';
+    penutup = 'Jangan cuma lihat-lihat, yuk kenalan lebih dekat!';
+  } else if (gaya === 'Profesional') {
+    pembuka = 'Hadirkan pengalaman terbaik bersama ' + nama + '.';
+    penutup = 'Hubungi kami untuk informasi dan layanan lebih lanjut.';
+  } else if (gaya === 'Elegan') {
+    pembuka = 'Temukan keistimewaan dan nilai lebih dari ' + nama + '.';
+    penutup = 'Pilihan tepat untuk pengalaman yang berkesan.';
+  }
+
+  const hashtags = [
+    '#' + tag,
+    '#' + bisnis.replace(/\s/g, ''),
+    '#Promosi',
+    '#BisnisIndonesia',
+    '#ProdukLokal',
+    '#Rekomendasi'
+  ];
+
+  let hasil = '';
+
+  if (jenis === 'Caption Promosi') {
+    hasil = `${pembuka}
+
+${nama} hadir untuk memenuhi kebutuhan dan memberikan pengalaman menarik bagi kamu.
+
+${penutup}
+
+${hashtags.join(' ')}`;
+
+  } else if (jenis === 'Naskah Video 30 Detik') {
+    hasil = `NASKAH VIDEO PROMOSI 30 DETIK
+
+Produk: ${nama}
 Platform: ${platform}
-Jenis: ${jenis}
+
+SCENE 1 (0–10 DETIK)
+Visual: Tampilkan produk ${nama} dengan pengambilan gambar menarik.
+Narasi: "Sedang mencari sesuatu yang menarik? Kenalan dengan ${nama}!"
+
+SCENE 2 (10–20 DETIK)
+Visual: Perlihatkan produk dan keunggulannya.
+Narasi: "${nama}, pilihan menarik dari kategori ${bisnis}."
+
+SCENE 3 (20–30 DETIK)
+Visual: Close-up produk dan tampilkan ajakan.
+Narasi: "${penutup}"
+
+TEKS AKHIR:
+${nama}
+${hashtags.join(' ')}`;
+
+  } else if (jenis === 'Ide Konten Harian') {
+    hasil = `IDE KONTEN HARIAN
+
+Produk: ${nama}
+
+1. Perkenalan produk ${nama}.
+2. Ceritakan keunggulan produk.
+3. Tampilkan proses pembuatan atau persiapan.
+4. Buat video fakta menarik tentang produk.
+5. Buat konten tanya jawab pelanggan.
+6. Tampilkan testimoni pelanggan.
+7. Buat promo spesial akhir pekan.
+
+Platform: ${platform}`;
+
+  } else if (jenis === 'Judul Menarik') {
+    hasil = `IDE JUDUL KONTEN
+
+1. Kenalan Yuk dengan ${nama}!
+2. Kenapa Harus Mencoba ${nama}?
+3. ${nama}, Pilihan Menarik Hari Ini!
+4. Sudah Tahu Keunggulan ${nama}?
+5. Jangan Lewatkan Kesempatan Ini!
+6. Rekomendasi Menarik untuk Kamu!
+
+Pilih judul yang paling sesuai dengan produkmu.`;
+
+  } else if (jenis === 'Prompt Gambar AI') {
+    hasil = `PROMPT GAMBAR PROMOSI
+
+Buat desain iklan produk ${nama}, kategori bisnis ${bisnis}.
+
+Konsep visual premium, modern, profesional, pencahayaan studio sinematik, detail produk tajam, komposisi visual menarik, latar belakang sesuai karakter produk, warna harmonis, kualitas ultra HD 8K.
+
+Tampilkan produk sebagai fokus utama.
+Tambahkan ruang untuk teks promosi dan nama produk.
+
+Format: Vertikal 9:16
+Platform: ${platform}
 Gaya: ${gaya}
 
-Konten untuk ${produk}!
+Pastikan bentuk dan karakter produk tetap konsisten.`;
 
-Kenalkan ${produk}, pilihan menarik untuk kamu yang mencari produk berkualitas.
+  } else if (jenis === 'Hashtag') {
+    hasil = `HASHTAG UNTUK ${nama.toUpperCase()}
 
-Yuk, cari tahu lebih lanjut dan jangan sampai ketinggalan!
+${hashtags.join(' ')}
 
-#${produk.replace(/[^a-zA-Z0-9]/g,'')} #Promo #Bisnis${bisnis}`;
+#KontenKreator #ViralIndonesia #ExploreIndonesia #FYP`;
+  }
 
-  document.getElementById('hasil').textContent=hasil;
-  document.getElementById('output').style.display='block';
+  document.getElementById('hasil').textContent = hasil;
+  document.getElementById('output').style.display = 'block';
+
+  document.getElementById('output').scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  });
 }
 
-function copyResult(){
-  const hasil=document.getElementById('hasil').textContent;
-  navigator.clipboard.writeText(hasil).then(()=>{
+function copyResult() {
+  const hasil = document.getElementById('hasil').textContent;
+
+  navigator.clipboard.writeText(hasil).then(() => {
     alert('Hasil berhasil disalin!');
-  }).catch(()=>{
+  }).catch(() => {
     alert('Silakan salin teks hasil secara manual.');
   });
 }
 </script>
+
 </body>
 </html>
